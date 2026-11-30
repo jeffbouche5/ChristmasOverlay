@@ -1,19 +1,45 @@
-# Noël Overlay v1.2 (Rust — GPU DirectComposition + Entités animées)
+# 🎄 ChristmasOverlay
 
-Overlay de Noël natif Windows 10/11 en Rust, 100 % GPU (Direct3D 11 + Direct2D + DirectComposition) :
-- **Suivi fluide & zéro allocation GPU par frame** (triple buffering `FLIP_DISCARD`, latence max = 1 frame, suivi 1000 Hz au déplacement).
-- **7 petites entités animées** qui apparaissent de temps en temps sur le bord des fenêtres, marchent, sautent, font des emotes et réagissent quand tu secoues une fenêtre :
-  1. **Père Noël** (barbe, bonnet, hotte/étincelles dorées)
-  2. **Renne (Rudolph)** (bois, écharpe de Noël, nez rouge lumineux qui s'illumine au saut)
-  3. **Lutin** (bonnet pointu à grelot doré, collants rayés, sauts énergiques)
-  4. **Yéti** (fourrure blanche/glace, petites cornes, écharpe rouge, gros sauts avec nuages de neige à l'atterrissage)
-  5. **Schtroumpf** (peau bleue, bonnet phrygien blanc, écharpe festive, bonds joyeux)
-  6. **Jack Skellington** (*L'Étrange Noël de Monsieur Jack* — crâne au sourire cousu, costume rayé, nœud papillon chauve-souris, bonnet Sandy Claws)
-  7. **Nami** (*One Piece* — cheveux roux, tenue d'hiver festive + bonnet, Clima-Tact qui déclenche des éclairs/étoiles météo en sautant)
-- **Menu dans la barre des tâches** (clic gauche ou droit sur l'icône sapin près de l'horloge) :
-  - Activer/désactiver les entités
-  - Sous-menu **« Faire apparaître... »** pour invoquer immédiatement n'importe quel personnage (ou un aléatoire) !
+**ChristmasOverlay** is a lightweight desktop overlay for Windows written in **Rust**, using **GPU DirectComposition** rendering to add festive Christmas decorations directly onto your screen and active application windows. *(Note: The in-app system tray menu is currently in French).*
 
-## Compiler & lancer
+---
 
-Double-clique simplement sur **`build.bat`** (il ferme l'ancienne instance, compile `noel_overlay.exe` et le lance).
+## ✨ Features
+
+* **Dynamic Window Garlands:** Animated fairy lights and snow accumulation that dynamically track and frame your active windows (or your focused window only).
+* **6 Lighting Modes (*Mode des lumières*):**
+  * **Christmas Magic (*Féerie de Noël*):** Automatic cycling through patterns.
+  * **Warm Sparks (*Étincelles chaudes*):** Gentle, cozy twinkling.
+  * **Light Wave (*Vague lumineuse*):** Smooth flowing color waves.
+  * **Alternating Blink (*Clignotement alterné*):** Classic rhythmic flashing.
+  * **Chasing Lights (*Chenillard*):** Running marquee light effect.
+  * **Soft Glow (*Lueur douce*):** Static ambient lighting.
+* **Spawnable Animated Entities (*Faire apparaître une entité*):** Trigger random or specific characters to appear on your screen:
+  * Santa Claus (*Père Noël*)
+  * Rudolph the Reindeer (*Renne*)
+  * Christmas Elf (*Lutin de Noël*)
+  * Yeti (*Yéti*)
+  * Smurf (*Schtroumpf*)
+  * Jack Skellington (*This is Halloween*)
+  * Nami (*One Piece*)
+* **Snow & Festive Atmosphere:** Falling golden-dust snowflakes, snow caps on window borders, mini Christmas trees, baubles, and interactive snow-clearing controls (including a snowplow trigger).
+* **System Tray Controls:** Easily toggle individual effects, switch between all windows or active-window mode, and pause the overlay anytime.
+
+---
+
+## 🚀 Download & Run
+
+1. Go to the [**Releases**](../../releases) section on the right.
+2. Download `ChristmasOverlay.exe` from the latest release.
+3. Double-click to launch — a small Christmas tree icon will appear in your Windows system tray (bottom-right taskbar) to customize your settings.
+
+---
+
+## 🛠️ Build from Source
+
+If you want to compile the project yourself (Windows only, requires [Rust](https://www.rust-lang.org/)):
+
+* **Option 1 (Easiest):** Double-click `build.bat` at the root of the repository.
+* **Option 2 (Terminal):** Run the following command:
+  ```bash
+  cargo build --release
